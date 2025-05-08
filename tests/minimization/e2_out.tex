@@ -1,0 +1,26 @@
+Entferne zunächst nicht-erreichbare Zustände:
+Zustand $z_2$ ist nicht erreichbar, alle anderen sind erreichbar.
+
+Minimierungstabelle:
+
+\begin{tabularx}{1cm}{c|X|X|X|X|} \cline{1-2}
+  $z_1$& \eqref{eq:1} &  \multicolumn{3}{c}{} \\ \cline{1-3}
+  $z_3$& \eqref{eq:1}& \eqref{eq:3}&  \multicolumn{2}{c}{} \\ \cline{1-4}
+  $z_4$& \eqref{eq:2} &\eqref{eq:1} & \eqref{eq:1}&  \multicolumn{1}{c}{} \\ \cline{1-5}
+  $z_5$&\eqref{eq:1} & \eqref{eq:4} & & \eqref{eq:1} \\ \cline{1-5}
+       &$z_0$  &$z_1$ &$z_3$ &$z_4$
+\end{tabularx}
+\begin{align}
+  \label{eq:1}
+  &\text{Markiere Paare von Endzuständen und Nicht-Endzuständen.}\\
+  \label{eq:2}
+  &\text{Markiere wegen }δ(z_4,a) = z_5,\ δ(z_0, a) = z_4,\ \{z_4,z_5\}\text{ markiert.} \\
+  \label{eq:3}
+  &\text{Markiere wegen }δ(z_3, b) = z_4,\ δ(z_1,b) = z_0,\ \{z_0,z_4\}\text{ markiert.} \\
+  \label{eq:4}
+  &\text{Markiere wegen }δ(z_5, b) = z_4,\ δ(z_1,b) = z_0,\ \{z_0,z_4\}\text{ markiert.}
+\end{align}
+
+Die Zustände $z_3$ und $z_5$ sind daher äquivalent und werden im Äquivalenzklassenautomat verschmolzen:
+
+Der Minimalautomat ist daher $𝒜''$:
