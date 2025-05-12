@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+
+# Virtual environments
+venv/
+.env/
+
+# Latex
+*.tex
+
+# OS and editor
+*.swp
+*.swo
+.idea/
+.vscode/
