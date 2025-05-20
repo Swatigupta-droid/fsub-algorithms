@@ -1,0 +1,5 @@
+  $H = (\{S,C\}, \{a,b,c,d\}, P, S)$ mit den Produktionsregeln \(P:\)
+     \begin{align*}
+     S &→ aSd \mid abCd \\
+     C &→ cC \mid ε
+     \end{align*}

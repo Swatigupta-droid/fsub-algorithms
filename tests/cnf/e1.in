@@ -1,0 +1,6 @@
+$\mathcal{G}_1 = (\{S,A,B\}, \{a,b\}, P, S)$ mit \(P:\)
+    \begin{align*}
+      S &\rightarrow BA \mid B \mid ABBA \\
+      A &\rightarrow aa \mid ε \\
+      B &\rightarrow BA \mid bb
+    \end{align*}

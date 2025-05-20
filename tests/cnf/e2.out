@@ -1,0 +1,32 @@
+      Wir befolgen die 4 Schritte, die in der Vorlesung gezeigt wurden:
+      \begin{enumerate}[1.]
+      \item Eliminieren von \(ε\)-Produktionen:
+        \begin{align*}
+          S & →  aSD \textcolor{red}{ | aS | aD | a} \\
+          D & →  bDC \textcolor{red}{ | bC} \\
+          C & →  cC | c
+        \end{align*}
+      \item Enführung von Terminalregeln:
+        \begin{align*}
+          S & →  \textcolor{red}{X_a}SD | \textcolor{red}{X_a}S | \textcolor{red}{X_a}D | a \\
+          D & →  \textcolor{red}{X_b}DC | \textcolor{red}{X_b}C \\
+          C & →  \textcolor{red}{X_c}C | c \\
+          \color{red}X_a &\color{red} → a \\
+          \color{red}X_b &\color{red} → b \\
+          \color{red}X_c & \color{red}→ c
+        \end{align*}
+      \item Eliminierung von Kettenregeln: N/A
+      \item Eliminierung von Produktionen mit \(|r| > 2\):
+        \begin{align*}
+          S & →  X_a\textcolor{red}{X_{SD}} | X_aS | X_aD | a \\
+          D & →  X_b\textcolor{red}{X_{DC}} | X_bC \\
+          C & →  X_cC | c \\
+          \color{red}X_{SD} & \color{red}→ SD \\
+          \color{red}X_{DC} & \color{red}→ DC \\
+          X_a & → a \\
+          X_b & → b \\
+          X_c & → c
+        \end{align*}
+      \end{enumerate}
+      CNF Grammatik:
+      \[\mathcal{G}' = (\{S,D,C,X_{SD},X_{DC}, X_a,X_b,X_c\}, \{a,b,c\}, P', S)\] mit $P'$ wie oben.

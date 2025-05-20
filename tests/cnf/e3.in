@@ -1,0 +1,7 @@
+\(H = (\{S,Z,R,N\}, \{0,1\}, P, S)\) mit den Produktionsregeln $P:$
+    \begin{align*}
+      S &→ ZZZ \\
+      Z &→ 0N \mid 1ZZ \\
+      R &→ 0RR \mid 1N \\
+      N &→ 0R \mid 1Z \mid ε
+    \end{align*}
