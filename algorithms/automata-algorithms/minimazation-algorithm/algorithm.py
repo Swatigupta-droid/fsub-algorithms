@@ -1,4 +1,7 @@
 from dfa import DFA
+from input import DFAParser
+import sys
+
 
 def find_unreachable_states(dfa):
     reachable = set()
@@ -140,7 +143,7 @@ def minimize(dfa):
         "dfa": minimized_dfa
     }
 
-dfa = DFA(
+"""dfa = DFA(
     states={'1', '2', '3', '4', '5' , '6', '7'},
     alphabet={'a', 'b'},
     transitions={
@@ -154,12 +157,40 @@ dfa = DFA(
     },
     start_state='1',
     final_states={'6'}
-)
+)"""
 
-result = minimize(dfa)
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] in ('-h', '--help'):
+        DFAParser.show_help()
+        sys.exit(0 if len(sys.argv) == 2 else 1)
+    
+    try:
+        print(f"Loading DFA from: {sys.argv[1]}")
+        dfa_components = DFAParser.parse_file(sys.argv[1])
+        
+        dfa = DFA(
+            states=dfa_components['states'],
+            alphabet=dfa_components['alphabet'],
+            transitions=dfa_components['transitions'],
+            start_state=dfa_components['start'],
+            final_states=dfa_components['final']
+        )
+        
+        print("\nOriginal DFA:")
+        print(dfa)
+        
+        result = minimize(dfa)
+        
+        print("\nMinimization Trace:")
+        print("\n".join(result["trace"]))
+        
+        print("\nMinimized DFA:")
+        print(result["dfa"])
+        
+    except Exception as e:
+        print(f"\nERROR: {str(e)}", file=sys.stderr)
+        DFAParser.show_help()
+        sys.exit(1)
 
-print("\nMinimization Trace:\n")
-print("\n".join(result["trace"]))
-
-print("\nMinimized DFA:\n")
-print(result["dfa"])
+if __name__ == "__main__":
+    main()
