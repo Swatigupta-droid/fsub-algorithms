@@ -139,7 +139,46 @@ def minimize(dfa):
         "trace": trace,
         "dfa": minimized_dfa
     }
+def export_minimization_to_latex(trace, minimized_dfa):
+    latex = []
 
+    latex.append(r"\documentclass{article}")
+    latex.append(r"\usepackage[utf8]{inputenc}")
+    latex.append(r"\usepackage{amsmath}")
+    latex.append(r"\usepackage{geometry}")
+    latex.append(r"\usepackage{tikz}")
+    latex.append(r"\geometry{a4paper, margin=1in}")
+    latex.append(r"\title{DFA Minimization Report}")
+    latex.append(r"\begin{document}")
+    latex.append(r"\maketitle")
+
+    latex.append(r"\section*{Minimization Steps}")
+    latex.append(r"\begin{enumerate}")
+    for step in trace:
+        step = step.replace("_", r"\_")  # escape underscores
+        latex.append(r"\item " + step)
+    latex.append(r"\end{enumerate}")
+
+    latex.append(r"\section*{Minimized DFA}")
+    latex.append(f"\\textbf{{States}}: $\\{{{', '.join(sorted(minimized_dfa.states))}\\}}$\\\\")
+    latex.append(f"\\textbf{{Alphabet}}: $\\{{{', '.join(sorted(minimized_dfa.alphabet))}\\}}$\\\\")
+    latex.append(f"\\textbf{{Start state}}: {minimized_dfa.start_state}\\\\")
+    latex.append(f"\\textbf{{Final states}}: $\\{{{', '.join(sorted(minimized_dfa.final_states))}\\}}$")
+
+    latex.append(r"\subsection*{Transition Table}")
+    latex.append(r"\begin{tabular}{|c|c|c|}")
+    latex.append(r"\hline")
+    latex.append("State & a & b \\\\")
+    latex.append(r"\hline")
+    for state in sorted(minimized_dfa.transitions):
+        a = minimized_dfa.transitions[state].get('a', '-')
+        b = minimized_dfa.transitions[state].get('b', '-')
+        latex.append(f"{state} & {a} & {b} \\\\")
+    latex.append(r"\hline")
+    latex.append(r"\end{tabular}")
+
+    latex.append(r"\end{document}")
+    return "\n".join(latex)
 dfa = DFA(
     states={'1', '2', '3', '4', '5' , '6', '7'},
     alphabet={'a', 'b'},
@@ -163,3 +202,18 @@ print("\n".join(result["trace"]))
 
 print("\nMinimized DFA:\n")
 print(result["dfa"])
+result = minimize(dfa)
+
+print("\nMinimization Trace:\n")
+print("\n".join(result["trace"]))
+
+print("\nMinimized DFA:\n")
+print(result["dfa"])
+#  Convert result to LaTeX and save
+latex_code = export_minimization_to_latex(result["trace"], result["dfa"])
+
+with open("dfa_minimization_output.tex", "w", encoding="utf-8") as f:
+
+    f.write(latex_code)
+
+print("\nLaTeX output saved to 'dfa_minimization_output.tex'")
