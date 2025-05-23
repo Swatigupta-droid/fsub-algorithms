@@ -1,4 +1,24 @@
-from dfa import DFA
+from .dfa import DFA
+
+def dfa_to_dot(dfa, state_labels=None):
+    lines = []
+    lines.append("digraph G {")
+    lines.append('    node [shape = box, style = "", label = "Start"] start;')
+
+    for state in dfa.states:
+        shape = "ellipse"
+        style = "filled" if state in dfa.final_states else ""
+        label = state_labels[state] if state_labels and state in state_labels else state
+        lines.append(f'    node [shape = {shape}, style = "{style}", label="{label}"] {state};')
+
+    lines.append(f'    start -> {dfa.start_state};')
+
+    for src, transitions in dfa.transitions.items():
+        for symbol, dst in transitions.items():
+            lines.append(f'    {src} -> {dst} [label = "{symbol}"];')
+
+    lines.append("}")
+    return "\n".join(lines)
 
 def find_unreachable_states(dfa):
     reachable = set()
@@ -33,7 +53,7 @@ def find_unreachable_states(dfa):
     }
 
 def minimize(dfa):
-    trace = []
+    traces = []
 
     # finding unreachable states
     info = find_unreachable_states(dfa)
@@ -41,9 +61,6 @@ def minimize(dfa):
     finals = info["finals"]
     transitions = info["transitions"]
     removed = info["removed"]
-
-    if removed:
-        trace.append(f"0 Step: Unreachable states: {removed}\n")
 
 
     # final, non-final pairs
@@ -55,15 +72,12 @@ def minimize(dfa):
             pairs.append((a, b))
             if (a in finals) != (b in finals):
                 marks.add((a, b))
-
-    if marks:
-        line = ", ".join([f"({a}, {b})" for a, b in marks])
-        trace.append(f"1 Step: Mark as distinguishable (final vs non-final): {line}")
-
+                explanation = f"Markiere Paare von Endzust\u00e4nden und Nicht-Endzust\u00e4nden."
+                traces.append((a, b, "eq:1", explanation))
 
     # next steps
     changed = True
-    step = 1
+    step = 2
     while changed:
         changed = False
         for a, b in pairs:
@@ -76,12 +90,14 @@ def minimize(dfa):
                     continue
                 if tuple(sorted((to_a, to_b))) in marks:
                     marks.add((a, b))
+                    explanation = f"Markiere $\{{{a},{b}\}}$ wegen \u03b4({a}, {sym}) = {to_a}, \u03b4({b}, {sym}) = {to_b}, $\{{{to_a},{to_b}\}}$ markiert."
+                    traces.append((a, b, f"eq:{step}", explanation))
                     step += 1
-                    trace.append(f"{step} Step: Mark ({a}, {b}) as distinguishable because of '{sym}' → ({to_a}, {to_b})")
                     changed = True
                     break
 
     # finding equivalent states
+    merged =[]
     parent = {}
     for s in states:
         parent[s] = s
@@ -97,7 +113,8 @@ def minimize(dfa):
             rq = find(q)
             if rp != rq:
                 parent[rq] = rp
-                trace.append(f"\nMerge {p} and {q}")
+                trace = f"$\{{{p}\}}$ und $\{{{q}\}}$"
+                merged.append(trace)
 
     # grouping equivalent states
     groups = {}
@@ -136,30 +153,10 @@ def minimize(dfa):
     )
 
     return {
-        "trace": trace,
-        "dfa": minimized_dfa
+        "states": states,
+        "traces": traces,
+        "removed": removed,
+        "merged": merged,
+        "minimized_dfa": minimized_dfa
     }
 
-dfa = DFA(
-    states={'1', '2', '3', '4', '5' , '6', '7'},
-    alphabet={'a', 'b'},
-    transitions={
-        '1': {'a': '3', 'b': '2'},
-        '2': {'a': '1', 'b': '4'},
-        '3': {'a': '1', 'b': '5'},
-        '4': {'a': '6', 'b': '5'},
-        '5': {'a': '6', 'b': '4'},
-        '6': {'a': '6', 'b': '6'},
-        '7': {'a': '6', 'b': '6'}
-    },
-    start_state='1',
-    final_states={'6'}
-)
-
-result = minimize(dfa)
-
-print("\nMinimization Trace:\n")
-print("\n".join(result["trace"]))
-
-print("\nMinimized DFA:\n")
-print(result["dfa"])
