@@ -7,7 +7,6 @@ def main():
         sys.exit(0 if len(sys.argv) == 2 else 1)
     
     try:
-        print(f"Loading DFA from: {sys.argv[1]}")
         dfa_components = DFAParser.parse_file(sys.argv[1])
         
         dfa = DFA(

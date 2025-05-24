@@ -36,6 +36,7 @@ def export_minimization_to_latex(dfa, filename="minimization"):
     minimized_dfa = result["minimized_dfa"]
 
     # minimized dfa in dot format
+    print("\nMinimized automaton in the dot language:\n")
     print(dfa_to_dot(minimized_dfa))
 
     table_latex, explanations = generate_latex_table_from_traces(states, traces)

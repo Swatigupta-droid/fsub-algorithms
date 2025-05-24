@@ -17,8 +17,27 @@ python -m pip install -e .
 ```
 ## Usage
 
-1. To get the latex output of the minimization algorithm, create a python file anywhere in the project. Use the code in "test.py" 
-in the folder test/minimization as reference. 
+### One approach
+
+In the command line type:
+
+```bash
+python main.py [path-to-the-yaml-file] .
+```
+
+Example:
+
+```bash
+python main.py output\minimization\dfa.yaml .
+```
+
+The latex output file will appear in the output folder.
+You will see the minimized automaton in dot language as output in your terminal.
+
+### Second approach
+
+1. Create a python file anywhere in the project, copy the code in "test.py" 
+in the folder test/minimization. Adjust it to your needs. 
 2. Run the new file. 
 
 The latex output file will appear in the output folder.
