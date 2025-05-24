@@ -1,0 +1,23 @@
+states: [1, 2, 3, 4, 5, 6]
+alphabet: [a, b]
+start: 1
+final: [6]
+transitions:
+  1:
+    a: 3
+    b: 2
+  2:
+    a: 1
+    b: 4
+  3:
+    a: 1
+    b: 5
+  4:
+    a: 6
+    b: 5
+  5:
+    a: 6
+    b: 4
+  6:
+    a: 6
+    b: 6

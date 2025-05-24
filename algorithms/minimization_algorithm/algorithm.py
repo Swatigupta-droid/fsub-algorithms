@@ -20,6 +20,8 @@ def dfa_to_dot(dfa, state_labels=None):
     lines.append("}")
     return "\n".join(lines)
 
+
+
 def find_unreachable_states(dfa):
     reachable = set()
     to_visit = [dfa.start_state]
