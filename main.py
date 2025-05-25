@@ -1,5 +1,8 @@
-from minimization_algorithm import *
 import sys
+import os
+
+sys.path.append(os.path.join(os.path.dirname(__file__), 'algorithms'))
+from minimization_algorithm import *
 
 def main():
     if len(sys.argv) != 2 or sys.argv[1] in ('-h', '--help'):
