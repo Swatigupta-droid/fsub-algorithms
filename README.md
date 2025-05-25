@@ -4,16 +4,16 @@ This project contains Python implementations of algorithms from the course *Form
 
 ## Installation
 
-Install the required dependencies:
+Inside the "fsub-algorithms" folder, install the required dependencies:
 
 ```bash
-pip install -e .
+pip install .
 ```
 
 Or alternatively:
 
 ```bash
-python -m pip install -e .
+python -m pip install .
 ```
 ## Usage
 
