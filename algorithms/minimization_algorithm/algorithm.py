@@ -129,7 +129,7 @@ def minimize(dfa):
     # building minimized automaton
     group_names = {}
     for group in groups.values():
-        name = "_".join(sorted(group))
+        name = ".".join(sorted(group))
         for s in group:
             group_names[s] = name
 

@@ -3,9 +3,10 @@ import os
 from .algorithm import *
 
 def generate_latex_table_from_traces(states, traces):
-
+    
     state_indices = {s: i for i, s in enumerate(states)}
-    table = [["" for _ in range(len(states))] for _ in range(len(states))]
+    n = len(states)
+    table = [["" for _ in range(n)] for _ in range(n)]
     explanations = {}
 
     for s1, s2, step, explanation in traces:
@@ -16,13 +17,25 @@ def generate_latex_table_from_traces(states, traces):
         table[i][j] = f"\\eqref{{{step}}}"
         explanations[step] = explanation
 
-    latex = [r"\begin{tabular}{c|" + "|".join(["c"] * (len(states) - 1)) + r"c}"]
-    for i in range(1, len(states)):
+    
+    col_spec = "c|" + "|".join(["c"] * (n - 1)) + "|"
+    latex = [rf"\begin{{tabular}}{{{col_spec}}}"]
+
+    
+    for i in range(1, n):
         row = [f"${states[i]}$"]
-        for j in range(i):
-            row.append(table[i][j] or "")
-        latex.append(" & ".join(row) + r" \\ \hline")
-    latex.append(" & " + " & ".join(f"${s}$" for s in states[:-1]) + r" \\")
+        for j in range(1, i + 1):
+            row.append(table[i][j - 1] or "")
+        if i < n - 1:
+            remaining = n - 1 - i
+            row.append(rf"\multicolumn{{{remaining}}}{{c}}{{}}")
+            total_columns = i + 1 + 1 
+        else:
+            total_columns = n
+        latex.append("  " + " & ".join(row) + r" \\ " + rf"\cline{{1-{total_columns}}}")
+
+    footer = [""] + [f"${states[i]}$" for i in range(n - 1)]
+    latex.append("  " + " & ".join(footer) + r" \\")
     latex.append(r"\end{tabular}")
 
     return "\n".join(latex), explanations
@@ -35,17 +48,13 @@ def export_minimization_to_latex(dfa, filename="minimization"):
     removed = result.get("removed", [])
     minimized_dfa = result["minimized_dfa"]
 
-    # minimized dfa in dot format
     print("\nMinimized automaton in the dot language:\n")
     print(dfa_to_dot(minimized_dfa))
 
     table_latex, explanations = generate_latex_table_from_traces(states, traces)
 
-    doc = Document()
-    doc.preamble.append(NoEscape(r"\usepackage[utf8]{inputenc}"))
-    doc.preamble.append(NoEscape(r"\usepackage{amsmath}"))
+    doc = Document(documentclass=None, lmodern=False)
 
-    # Eliminated states
     if removed:
         removed_tex = ", ".join(rf"{s}" for s in removed)
         doc.append(NoEscape(
