@@ -8,13 +8,11 @@ class DFAParser:
         print("""
 DFA YAML FORMAT REQUIREMENTS:
 ----------------------------
-states: [1, 2, 3]          # List of states (numbers or strings)
-alphabet: [a, b]           # List of symbols
 start: 1                   # Initial state
 final: [3]                 # Accepting states
 transitions:               # State transitions
   1:                       # State 1
-    a: 2                   # On 'a' goes to 2
+    a: 2                   # On 'a' goes to 2; a is the alphabet
     b: 1                   # On 'b' stays at 1
   2:
     a: 3
