@@ -1,0 +1,32 @@
+      \begin{enumerate}[{Schritt} 1:]
+      \item Elimination von \(ε\)-Produktionen:
+        \begin{align*}
+          S &→ aSd \mid abCd \textcolor{red}{\mid abd} \\
+          C &→ cC \textcolor{red}{\mid c}
+        \end{align*}
+      \item Einführung von Terminalregeln:
+        \begin{align*}
+          S &→ \textcolor{red}{A_a}S\textcolor{red}{A_d} \mid \textcolor{red}{A_aA_b}C\textcolor{red}{A_d} \mid \textcolor{red}{A_aA_bA_d} \\
+          C &→ \textcolor{red}{A_c}C \mid c \\
+          \color{red} A_a &\color{red}→ a \\
+          \color{red} A_b &\color{red}→ b \\
+          \color{red} A_c &\color{red}→ c \\
+          \color{red} A_d &\color{red}→ d
+        \end{align*}
+      \item Elimination von Kettenregelen: N/A
+      \item Eliminierung von Produktionen mit \(|r| > 2\), P':
+        \begin{align*}
+          S &→ A_a\textcolor{red}{X_{Sd}} \mid A_a\textcolor{red}{X_{bCd}} \mid A_a\textcolor{red}{X_{bd}} \\
+          C &→ A_cC \mid c \\
+          A_a &→ a \\
+          A_b &→ b \\
+          A_c &→ c \\
+          A_d &→ d \\
+          \textcolor{red}{X_{Sd} } & \color{red}  → SA_d\\
+          \textcolor{red}{X_{bCd}} & \color{red} → A_bX_{Cd}\\
+          \textcolor{red}{X_{Cd} } & \color{red} → CA_d\\
+          \textcolor{red}{X_{bd} } & \color{red} → A_bA_d\\
+        \end{align*}
+      \end{enumerate}
+      CNF Grammatik:
+      \(H' = (\{S,C,A_a, A_b, A_c, A_d, X_{Sd} , X_{bCd}, X_{Cd} , X_{bd} \}, \{a,b,c,d\}, P', S)\) mit $P'$ wie oben.

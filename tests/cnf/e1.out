@@ -1,0 +1,39 @@
+      Wir befolgen die 4 Schritte, die in der Vorlesung gezeigt worden sind:
+      \begin{enumerate}[1.]
+      \item Eliminieren von $ε$ Produktionen:
+        \begin{align*}
+          S &\rightarrow BA \mid B \textcolor{red}{\mid BB \mid ABB \mid BBA} \mid ABBA \\
+          A &\rightarrow aa \\
+          B &\rightarrow BA \mid B \mid bb
+        \end{align*}
+
+      \item Einführung von Terminalregeln:
+
+        \begin{align*}
+          S &\rightarrow BA \mid B \mid BB \mid ABB \mid BBA \mid ABBA \\
+          A &\rightarrow \textcolor{red}{X_aX_a} \\
+          B &\rightarrow BA \mid B \mid \textcolor{red}{X_bX_b} \\
+          \textcolor{red}{X_a} &\rightarrow \textcolor{red}{a} \\
+          \textcolor{red}{X_b} &\rightarrow \textcolor{red}{b}
+        \end{align*}
+      \item Eliminierung von Kettenregeln:
+        \begin{align*}
+          S &\rightarrow BA \mid \textcolor{red}{X_bX_b} \mid BB \mid ABB \mid BBA \mid ABBA \\
+          A &\rightarrow X_aX_a \\
+          B &\rightarrow BA \mid X_bX_b \\
+          X_a &\rightarrow a \\
+          X_b &\rightarrow b
+        \end{align*}
+      \item Eliminierung von Produktionen mit $|r| > 2$:
+        \begin{align*}
+          S &\rightarrow BA \mid X_bX_b \mid BB \mid \textcolor{red}{X_{AB}B \mid BX_{BA} \mid X_{AB}X_{BA}} \\
+          A &\rightarrow X_aX_a \\
+          B &\rightarrow BA \mid X_bX_b \\
+          \textcolor{red}{X_{AB}} &\rightarrow \textcolor{red}{AB} \\
+          \textcolor{red}{X_{BA}} &\rightarrow \textcolor{red}{BA} \\
+          X_a &\rightarrow a \\
+          X_b &\rightarrow b
+        \end{align*}
+      \end{enumerate}
+
+      CNF Grammatik \[\mathcal{G}' = (\{S,A,B,X_{AB}, X_{BA}, X_a,X_b\}, \{a,b\}, P', S)\] mit $P'$ wie oben.

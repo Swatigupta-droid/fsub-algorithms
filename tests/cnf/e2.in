@@ -1,0 +1,6 @@
+\(𝒢 = (\{S,D,C\}, \{a,b,c\},P,S)\) mit \(P:\)
+    \begin{align*}
+      S & →  aSD | ε \\
+      D & →  bDC | ε \\
+      C & →  cC | c
+    \end{align*}

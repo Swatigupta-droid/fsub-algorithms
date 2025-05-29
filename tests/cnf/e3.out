@@ -1,0 +1,32 @@
+      \begin{enumerate}[{Schritt} 1:]
+      \item Elimination von \(ε\)-Produktionen:
+        \begin{align*}
+          S &→ ZZZ \\
+          Z &→ 0N \mid 1ZZ\textcolor{red}{ \mid 0 }\\
+          R &→ 0RR \mid 1N\textcolor{red}{ \mid 1 }\\
+          N &→ 0R \mid 1Z
+        \end{align*}
+      \item Einführung von Terminalregeln:
+        \begin{align*}
+          S &→ ZZZ \\
+          Z &→ \textcolor{red}{A_0}N \mid \textcolor{red}{A_1}ZZ \mid 0 \\
+          R &→ \textcolor{red}{A_0}RR \mid \textcolor{red}{A_1}N \mid 1\\
+          N &→ \textcolor{red}{A_0}R \mid \textcolor{red}{A_1}Z \\
+          \color{red} A_0 &\color{red}→ 0 \\
+          \color{red}A_1 &\color{red}→ 1
+        \end{align*}
+      \item Elimination von Kettenregelen: N/A
+      \item Eliminierung von Produktionen mit \(|r| > 2\):
+        \begin{align*}
+          S &→ Z\textcolor{red}{X_{ZZ}} \\
+          Z &→ A_0N \mid A_1\textcolor{red}{X_{ZZ}} \mid 0 \\
+          R &→ A_0\textcolor{red}{X_{RR}} \mid A_1N \mid 1\\
+          N &→ A_0R \mid A_1Z \\
+          A_0 &→ 0 \\
+          A_1 &→ 1 \\
+          \color{red}X_{ZZ} &\color{red}→ ZZ \\
+          \color{red}X_{RR} &\color{red}→ RR
+        \end{align*}
+      \end{enumerate}
+      CNF Grammatik:
+      \(H' = (\{S,Z,R,N,A_0,A_1,X_{ZZ},X_{RR}\}, \{0,1\}, P', S)\) mit $P'$ wie oben.
