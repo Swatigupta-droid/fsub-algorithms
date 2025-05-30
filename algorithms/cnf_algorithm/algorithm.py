@@ -19,7 +19,7 @@ def delete_epsilon(grammar):
                     new_words.add("".join(new_word))
             grammar.rules[key] = value.union(new_words)
 
-    return grammar
+    # return grammar
 
 def convert_to_cnf(grammar):
 
@@ -45,3 +45,4 @@ grammar = Grammar(
 
 result = convert_to_cnf(grammar)
 print(result.rules)
+
