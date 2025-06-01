@@ -4,3 +4,11 @@ class Grammar:
         self.terminal_symbols = terminal_symbols
         self.rules = rules
         self.start_variable = start_variable
+
+    def copy(self):        
+        return Grammar(
+            variables=set(self.variables),            
+            terminal_symbols=set(self.terminal_symbols),
+            start_variable=self.start_variable,            
+            rules={k: [list(r) for r in v] for k, v in self.rules.items()}
+        )
