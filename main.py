@@ -3,11 +3,11 @@ from cnf_algorithm import *
 import sys
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] in ('-h', '--help'):
+    if len(sys.argv) < 3 or sys.argv[1] in ('-h', '--help'):
         print_help()
-        sys.exit(0 if len(sys.argv) == 2 else 1)
+        sys.exit(0 if sys.argv[1] in ('-h', '--help') else 1)
 
-    mode = sys.argv[1]    
+    mode = sys.argv[1]
     input_file = sys.argv[2]
 
     try:
@@ -24,8 +24,16 @@ def main():
             export_minimization_to_latex(dfa)
 
         elif mode == "cnf":
-            grammar = GrammarParser.parse_file(input_file)
-            grammar, steps = convert_to_cnf(grammar)
+            grammar_data = GrammarParser.parse_file(input_file)
+            grammar_obj = Grammar(
+                variables=grammar_data['variables'],
+                terminal_symbols=grammar_data['terminals'],
+                start_variable=grammar_data['start'],
+                rules={k: [list(p) for p in grammar_data['rules'][k]] for k in grammar_data['rules']}
+            )
+            cnf_grammar, steps = convert_to_cnf(grammar_obj)
+            export_cnf_to_latex(steps, cnf_grammar)
+            print("✅ CNF LaTeX output saved to cnf_output.tex")
             
             #latex_code = generate_latex_steps(steps)            
             #with open("output.tex", "w") as f:
