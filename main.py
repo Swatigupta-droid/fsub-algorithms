@@ -33,12 +33,6 @@ def main():
             )
             cnf_grammar, steps = convert_to_cnf(grammar_obj)
             export_cnf_to_latex(steps, cnf_grammar)
-            print("✅ CNF LaTeX output saved to cnf_output.tex")
-            
-            #latex_code = generate_latex_steps(steps)            
-            #with open("output.tex", "w") as f:
-            #    f.write(latex_code)            
-            #    print("✅ CNF output saved to output.tex")
             
         else:
             print(f"❌ Unknown mode: {mode}")            

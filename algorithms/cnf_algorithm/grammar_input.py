@@ -89,12 +89,9 @@ python grammar_input.py your_cfg.yaml
                 rules[var] = set()
                 for prod in productions:
                     prod = str(prod).strip()
-                    if prod == 'ε':
-                        rules[var].add('')
-                        continue
 
                     for symbol in prod:
-                        if symbol not in variables and symbol not in terminals:
+                        if symbol not in variables and symbol not in terminals and symbol != 'ε':
                             raise ValueError(f"Undefined symbol '{symbol}' in production '{var} → {prod}'")
 
                     rules[var].add(prod)

@@ -3,10 +3,12 @@ terminals: [a, b]
 start: S
 rules:
   S:
-    - aB
-    - aSbS
-    - ε
+    - BA
+    - B
+    - ABBA
   A:
-    - aAbb
+    - aa
+    - ε
   B:
-    - b
+    - BA
+    - bb

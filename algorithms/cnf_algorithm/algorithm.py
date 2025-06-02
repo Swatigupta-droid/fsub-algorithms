@@ -5,6 +5,11 @@ from .grammar import Grammar
 def delete_epsilon(grammar, steps):
 
     empty_variables = set()
+    new_productions = set()
+    existing_productions = {
+    (key, tuple(prod)) for key, rules in grammar.rules.items() for prod in rules
+    }
+
 
     for key, value in grammar.rules.items():
         if ["ε"] in value:
@@ -34,25 +39,40 @@ def delete_epsilon(grammar, steps):
                             if new_word_tuple not in seen:
                                 new_words.append(new_word)
                                 seen.add(new_word_tuple)
+                                candidate = (key, tuple(new_word))
+                                if candidate not in existing_productions:
+                                    new_productions.add(candidate)
+
             grammar.rules[key] = new_words
-    steps.append(("Eliminieren von ε-Produktionen", grammar.copy()))
+    steps.append(("Eliminieren von $ε$ Produktionen", grammar.copy(), new_productions))
     return grammar
 
 def replace_terminals(grammar, steps):
     new_rules = dict()
+    new_productions = set()
+    existing_productions = {
+        (key, tuple(prod)) for key, rules in grammar.rules.items() for prod in rules
+    }
+
     for key, value in grammar.rules.items():
         new_words = []
         seen = set()
         for symbol in grammar.terminal_symbols:
             for word in value:
                 if symbol in word and len(word) > 1:
-                    new_rules.update({f"X_{symbol}": [symbol]})
+                    rule_key = f"X_{symbol}"
+                    new_rules.update({rule_key: [symbol]})
+                    if (rule_key, (symbol,)) not in existing_productions:
+                        new_productions.add((rule_key, (symbol,)))
+
                     new_word = []
                     for character in word:
                         if character == symbol:
                             new_word.append(f"X_{symbol}")
                         else:
                             new_word.append(character)
+                    if (key, tuple(new_word)) not in existing_productions:
+                        new_productions.add((key, tuple(new_word)))
                     new_words.append(new_word)
                 else:
                     word_tuple = tuple(word)
@@ -65,14 +85,19 @@ def replace_terminals(grammar, steps):
                     non_literal_words.remove(word)
         new_words.extend(list(non_literal_words))
         grammar.rules[key] = new_words
-    grammar.rules.update(new_rules)       
-    
-    steps.append(("Einführung von Terminalregeln", grammar.copy()))  
+    grammar.rules.update(new_rules)
+    grammar.variables.update(new_rules.keys())
+
+    steps.append(("Einführung von Terminalregeln", grammar.copy(), new_productions))
     return grammar
 
 
 def delete_chain_rules(grammar, steps):
     chain_map = {var: set() for var in grammar.variables}
+    new_productions = set()
+    existing_productions = {
+        (key, tuple(prod)) for key, rules in grammar.rules.items() for prod in rules
+    }
 
     for A in grammar.variables:
         to_process = [A]
@@ -101,11 +126,14 @@ def delete_chain_rules(grammar, steps):
                     if key not in seen:
                         existing.append(rule)
                         seen.add(key)
+                        if (A, key) not in existing_productions:
+                            new_productions.add((A, key))
 
         grammar.rules[A] = existing
-        
-    steps.append(("Eliminierung von Kettenregeln", grammar.copy()))
+
+    steps.append(("Eliminierung von Kettenregeln", grammar.copy(), new_productions))
     return grammar
+
 
 def break_long_productions(grammar, steps):
     new_rules = defaultdict(list)
@@ -113,6 +141,11 @@ def break_long_productions(grammar, steps):
     old_variables = set(grammar.variables)
     new_variable_counter = 1
     pair_cache = {}
+    new_productions = set()
+
+    existing_productions = {
+        (key, tuple(prod)) for key, rules in grammar.rules.items() for prod in rules
+    }
 
     def is_old(var):
         return var in old_variables
@@ -121,12 +154,12 @@ def break_long_productions(grammar, steps):
         pair = (var1, var2)
         if pair in pair_cache:
             return pair_cache[pair]
-        nonlocal new_variable_counter
-        new_var = f"X{new_variable_counter}"
-        new_variable_counter += 1
+        new_var = f"X_{{{var1}{var2}}}"
         pair_cache[pair] = new_var
         new_rules[new_var].append([var1, var2])
         new_variables.add(new_var)
+        if (new_var, (var1, var2)) not in existing_productions:
+            new_productions.add((new_var, (var1, var2)))
         return new_var
 
     for lhs, productions in grammar.rules.items():
@@ -135,16 +168,16 @@ def break_long_productions(grammar, steps):
                 new_rules[lhs].append(prod)
 
             elif len(prod) == 4:
-
                 x1 = get_or_create_pair(prod[0], prod[1])
                 x2 = get_or_create_pair(prod[2], prod[3])
                 new_rules[lhs].append([x1, x2])
+                if (lhs, (x1, x2)) not in existing_productions:
+                    new_productions.add((lhs, (x1, x2)))
 
             elif len(prod) == 3:
-                
                 candidates = [
-                    (tuple(prod[:2]), [prod[2]]),  # (A B) C
-                    (tuple(prod[1:]), [prod[0]])   # A (B C)
+                    (tuple(prod[:2]), [prod[2]]),
+                    (tuple(prod[1:]), [prod[0]])
                 ]
 
                 def priority(pair):
@@ -159,28 +192,34 @@ def break_long_productions(grammar, steps):
 
                 candidates.sort(key=lambda c: priority(c[0]))
 
-                
                 for (a, b), rest in candidates:
                     if (a, b) in pair_cache:
                         x = pair_cache[(a, b)]
-                        new_rules[lhs].append([x] + rest)
+                        new_rhs = [x] + rest
+                        new_rules[lhs].append(new_rhs)
+                        if (lhs, tuple(new_rhs)) not in existing_productions:
+                            new_productions.add((lhs, tuple(new_rhs)))
                         break
                 else:
-                    
                     a, b = candidates[0][0]
                     rest = candidates[0][1]
                     x = get_or_create_pair(a, b)
-                    new_rules[lhs].append([x] + rest)
-
+                    new_rhs = [x] + rest
+                    new_rules[lhs].append(new_rhs)
+                    if (lhs, tuple(new_rhs)) not in existing_productions:
+                        new_productions.add((lhs, tuple(new_rhs)))
             else:
                 raise NotImplementedError("Rules > 4 are not supported")
-    steps.append(("Eliminierung von Produktionen mit |r| > 2", grammar.copy()))
-    return Grammar(
-        variables=new_variables,
-        terminal_symbols=grammar.terminal_symbols,
-        start_variable=grammar.start_variable,
-        rules=new_rules
+
+    new_grammar = Grammar(
+    variables=new_variables,
+    terminal_symbols=grammar.terminal_symbols,
+    start_variable=grammar.start_variable,
+    rules=new_rules
     )
+    steps.append(("Eliminierung von Produktionen mit |r| > 2", new_grammar.copy(), new_productions))
+    return new_grammar
+
 
 
     
