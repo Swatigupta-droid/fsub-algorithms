@@ -23,7 +23,7 @@ transitions:               # State transitions
 
 EXAMPLE USAGE:
               
-python main.py input\minimization\dfa.yaml
+python main.py input minimization dfa.yaml
 """)
 
     @staticmethod
