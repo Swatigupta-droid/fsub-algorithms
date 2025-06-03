@@ -5,17 +5,21 @@ def dfa_to_dot(dfa, state_labels=None):
     lines.append("digraph G {")
     lines.append('    node [shape = box, style = "", label = "Start"] start;')
 
+    i = 0
+    stateN = {}
     for state in dfa.states:
         shape = "ellipse"
         style = "filled" if state in dfa.final_states else ""
         label = state_labels[state] if state_labels and state in state_labels else state
-        lines.append(f'    node [shape = {shape}, style = "{style}", label="{label}"] {state};')
+        lines.append(f'    node [shape = {shape}, style = "{style}", label="{label}"] {i};')
+        stateN[state] = i
+        i = i + 1
 
-    lines.append(f'    start -> {dfa.start_state};')
+    lines.append(f'    start -> {stateN[dfa.start_state]};')
 
     for src, transitions in dfa.transitions.items():
         for symbol, dst in transitions.items():
-            lines.append(f'    {src} -> {dst} [label = "{symbol}"];')
+            lines.append(f'    {stateN[src]} -> {stateN[dst]} [label = "{symbol}"];')
 
     lines.append("}")
     return "\n".join(lines)
