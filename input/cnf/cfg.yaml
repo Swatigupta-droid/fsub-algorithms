@@ -1,0 +1,14 @@
+variables: [S, A, B]
+terminals: [a, b]
+start: S
+rules:
+  S:
+    - BA
+    - B
+    - ABBA
+  A:
+    - aa
+    - ε
+  B:
+    - BA
+    - bb
