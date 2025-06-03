@@ -1,0 +1,8 @@
+      Gegeben sei die folgende Grammatik $G =  (\{S, A, B, C\}, \{a,b\}, P, S)$, in Chomsky-Normalform, mit den folgenden Produktionsregeln $P:$
+      \begin{align*}
+        S &→ AB \mid BC \\
+        A &→ BA \mid a \\
+        B &→ CC \mid b \\
+        C &→ AB \mid a
+      \end{align*}
+      Wenden Sie den CYK-Algorithmus an um festzustellen, dass \(w = baaba ∈ \mathsf{L}(G)\). Füllen Sie die Tabelle vollständig aus!

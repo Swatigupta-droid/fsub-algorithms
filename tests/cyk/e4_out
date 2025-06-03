@@ -1,0 +1,38 @@
+      \begin{loesung}~\\
+        \begin{tabular}{|c|c|c|c|c|}
+          \(b\) & \(b\) & \(b\) & \(a\) & \(b\) \\
+          \hline \hline
+           B &  B & B & A & B \\
+          \cline{1-5}
+           S & S & ~ & B \\
+          \cline{1-4}
+            ~ & A & S \\
+          \cline{1-3}
+            ~  & B \\
+          \cline{1-2}
+            S \\ %BB or SS
+          \cline{1-1}
+        \end{tabular}
+
+        Es gilt $baaba ∈ \mathsf{L}(G)$, da das unterste Kästchen das Symbol $S$ enthält.\\
+        Ableitung: \(S ⇒ SS ⇒ BBS ⇒^* bbS ⇒ bbBB ⇒ bbBAB ⇒^* bbbab\)\\
+        Alternativ: \(S ⇒ BB ⇒ BAB ⇒ BSAB ⇒ BBBAB ⇒^* bbbab\)
+
+        \begin{tabular}{|c|c|c|c|c|c|}
+          \(b\) & \(b\) & \(b\) & \(a\) & \(a\) & \(a\) \\
+          \hline \hline
+             B  & B & B & A & A & A\\
+          \cline{1-6}
+             S & S & ~ & S & S\\
+          \cline{1-5}
+             ~ & A & ~ & A\\
+          \cline{1-4}
+             ~ & S & ~\\
+          \cline{1-3}
+             ~ & A \\
+          \cline{1-2}
+          \\
+          \cline{1-1}
+        \end{tabular}
+
+        Es gilt \(bbbaaa ∉ \mathsf{L}(G)\), da das unterste Kästchen nicht \(S\) enthält.

@@ -1,0 +1,58 @@
+Tabelle für CYK auf $aabbaba$
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$a$ & $a$ & $b$ & $b$ & $a$ & $b$ & $a$\\
+\hline
+\hline
+$W,A$ & $W,A$ & $W,B$ & $W,B$ & $W,A$ & $W,B$ & $W,A$\\
+\cline{1-7}
+$S,U$ & $S,V$ & $S,V$ & $S,U$ & $S,V$ & $S,U$\\
+\cline{1-6}
+~ & ~ & ~ & $W$ & $W$\\
+\cline{1-5}
+~ & ~ & $S$ & $S,U$\\
+\cline{1-4}
+~ & ~ & ~\\
+\cline{1-3}
+~ & ~\\
+\cline{1-2}
+~\\
+\cline{1-1}
+\end{tabular}
+
+Damit liegt $aabbaba$ nicht in $L(H)$ (unterstes K\"astchen enth\"alt
+nicht das Symbol $S$).
+
+
+Tabelle f\"ur CYK auf $abbbabab$
+
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$a$ & $b$ & $b$ & $b$ & $a$ & $b$ & $a$ & $b$\\
+\hline
+\hline
+$W,A$ & $W,B$ & $W,B$ & $W,B$ & $W,A$ & $W,B$ & $W,A$ & $W,B$\\
+\cline{1-8}
+$S,V$ & $S,V$ & $S,V$ & $S,U$ & $S,V$ & $S,U$ & $S,V$\\
+\cline{1-7}
+~ & $W$ & ~ & $W$ & $W$ & $W$\\
+\cline{1-6}
+$S$ & $S,U$ & $S$ & $S,U$ & $S,V$\\
+\cline{1-5}
+$W$ & ~ & ~ & $W$\\
+\cline{1-4}
+$S,V$ & $S$ & $S$\\
+\cline{1-3}
+~ & ~\\
+\cline{1-2}
+$S$\\
+\cline{1-1}
+\end{tabular}
+
+Damit liegt $abbbabab$ in $L(H)$(unterstes K\"astchen enth\"alt
+das Symbol $S$).
+
+Ableitung:
+\(S ⇒ WW ⇒ AUW ⇒ aUW ⇒ aWAW ⇒ aWaW ⇒ aBVaW ⇒ abVaW ⇒ abWBaW ⇒ abbBaW ⇒ abbbaW ⇒ abbbaBV ⇒ abbbabV ⇒ abbbabWB ⇒ abbbabaB ⇒ abbbabab\)
