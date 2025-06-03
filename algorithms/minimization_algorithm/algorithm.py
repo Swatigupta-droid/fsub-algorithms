@@ -92,7 +92,7 @@ def minimize(dfa):
                     continue
                 if tuple(sorted((to_a, to_b))) in marks:
                     marks.add((a, b))
-                    explanation = f"Markiere $\{{{a},{b}\}}$ wegen \u03b4({a}, {sym}) = {to_a}, \u03b4({b}, {sym}) = {to_b}, $\{{{to_a},{to_b}\}}$ markiert."
+                    explanation = f"Markiere $\\{{{a},{b}\\}}$ wegen \u03b4({a}, {sym}) = {to_a}, \u03b4({b}, {sym}) = {to_b}, $\\{{{to_a},{to_b}\\}}$ markiert."
                     traces.append((a, b, f"eq:{step}", explanation))
                     step += 1
                     changed = True
@@ -115,7 +115,7 @@ def minimize(dfa):
             rq = find(q)
             if rp != rq:
                 parent[rq] = rp
-                trace = f"$\{{{p}\}}$ und $\{{{q}\}}$"
+                trace = f"$\\{{{p}\\}}$ und $\\{{{q}\\}}$"
                 merged.append(trace)
 
     # grouping equivalent states
