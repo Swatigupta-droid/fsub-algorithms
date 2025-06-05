@@ -11,8 +11,6 @@ Context-Free Grammar (CFG) Input Format
 ---------------------------------------
 Input any CFG (will be converted to CNF):
 
-variables: [S, A, B]       # Uppercase variables
-terminals: [a, b]          # Lowercase terminals  
 start: S                   # Start variable
 rules:                     # Production rules (any form)
   S:
@@ -26,8 +24,6 @@ rules:                     # Production rules (any form)
     - b
 
 Example Input:
-variables: [S, A, B]
-terminals: [a, b]
 start: S
 rules:
   S:
@@ -51,7 +47,6 @@ python grammar_input.py your_cfg.yaml
             if not data:
                 raise ValueError("Empty YAML content")
 
-            # Validation helpers
             def validate_field(key, expected_type):
                 if key not in data:
                     raise ValueError(f"Missing required field: '{key}'")
@@ -59,29 +54,19 @@ python grammar_input.py your_cfg.yaml
                     raise ValueError(f"'{key}' must be {expected_type.__name__}")
                 return data[key]
 
-            # Process and validate fields
-            variables = set(str(v).strip() for v in validate_field('variables', list))
-            terminals = set(str(t).strip() for t in validate_field('terminals', list))
             start = str(validate_field('start', (str, int))).strip()
             raw_rules = validate_field('rules', dict)
 
-            # Symbol validation
-            for var in variables:
-                if not var.isupper():
-                    raise ValueError(f"Variable '{var}' must be uppercase")
-                if var in terminals:
-                    raise ValueError(f"Symbol '{var}' declared as both variable and terminal")
-
-            for term in terminals:
-                if not (term.islower() or term.isdigit()):
-                    raise ValueError(f"Terminal '{term}' must be lowercase/digit")
-
-            # Rule processing
             rules = {}
+            variables = set()
+            terminals = set()
+
             for var, productions in raw_rules.items():
                 var = str(var).strip()
-                if var not in variables:
-                    raise ValueError(f"Undefined variable '{var}' in rules")
+                if not var.isalpha() or not var.isupper():
+                    raise ValueError(f"Invalid variable '{var}': must be all uppercase letters")
+
+                variables.add(var)
 
                 if not isinstance(productions, list):
                     raise ValueError(f"Productions for '{var}' must be a list")
@@ -91,14 +76,30 @@ python grammar_input.py your_cfg.yaml
                     prod = str(prod).strip()
 
                     for symbol in prod:
-                        if symbol not in variables and symbol not in terminals and symbol != 'ε':
-                            raise ValueError(f"Undefined symbol '{symbol}' in production '{var} → {prod}'")
+                        if symbol == 'ε':
+                            continue
+                        elif symbol.isupper():
+                            if not symbol.isalpha():
+                                raise ValueError(f"Invalid variable symbol '{symbol}' in production '{var} → {prod}'")
+                            variables.add(symbol)
+                        elif symbol.islower() or symbol.isdigit():
+                            terminals.add(symbol)
+                        else:
+                            raise ValueError(f"Invalid symbol '{symbol}' in production '{var} → {prod}'")
 
                     rules[var].add(prod)
 
-            # Start symbol check
+            # Final validation pass for terminals and variables
+            for v in variables:
+                if not v.isalpha() or not v.isupper():
+                    raise ValueError(f"Invalid variable '{v}': must be all uppercase letters")
+
+            for t in terminals:
+                if not (t.islower() or t.isdigit()):
+                    raise ValueError(f"Invalid terminal '{t}': must be lowercase or a digit")
+
             if start not in variables:
-                raise ValueError(f"Start symbol '{start}' not in variables")
+                raise ValueError(f"Start symbol '{start}' not found among rule heads")
 
             return {
                 'variables': variables,
@@ -112,7 +113,6 @@ python grammar_input.py your_cfg.yaml
 
     @staticmethod
     def parse_file(filepath: str) -> Dict[str, Set]:
-        """Load CFG from YAML file"""
         path = Path(filepath)
         if not path.exists():
             raise FileNotFoundError(f"Grammar file not found: {filepath}")
@@ -131,7 +131,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):
         GrammarParser.show_format()
         sys.exit(0)
-    
+
     if len(sys.argv) > 1:
         try:
             grammar = GrammarParser.parse_file(sys.argv[1])
