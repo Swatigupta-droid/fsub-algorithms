@@ -28,53 +28,47 @@ python main.py input minimization dfa.yaml
 
     @staticmethod
     def parse(yaml_text):
-        """Robust YAML parser with detailed error reporting"""
+        """YAML parser that infers states and alphabet from transitions"""
         try:
-            # Normalize line endings and fix common syntax errors
             normalized = '\n'.join(line.rstrip() for line in yaml_text.splitlines())
             data = yaml.safe_load(normalized)
-            
+
             if not data:
                 raise ValueError("Empty YAML content")
 
-            # Convert all values to strings and validate
-            def validate(key, required_type, optional=False):
+            def validate(key, required_type):
                 if key not in data:
-                    if optional: return None
                     raise ValueError(f"Missing required field: '{key}'")
                 if not isinstance(data[key], required_type):
                     raise ValueError(f"'{key}' must be a {required_type.__name__}")
                 return data[key]
 
-            states = [str(s) for s in validate('states', list)]
-            alphabet = [str(a) for a in validate('alphabet', list)]
             start = str(validate('start', (str, int)))
             final = [str(f) for f in validate('final', list)]
             transitions = validate('transitions', dict)
 
-            # Validate transitions
+            states = set()
+            alphabet = set()
             valid_transitions = {}
+
             for state, trans in transitions.items():
                 state = str(state)
-                if state not in states:
-                    raise ValueError(f"Transition state '{state}' not in states list")
-                
+                states.add(state)
+
                 if not isinstance(trans, dict):
                     raise ValueError(f"Transitions for state '{state}' must be key-value pairs")
-                
+
                 valid_transitions[state] = {}
                 for symbol, target in trans.items():
                     symbol = str(symbol)
                     target = str(target)
-                    if symbol not in alphabet:
-                        raise ValueError(f"Symbol '{symbol}' not in alphabet")
-                    if target not in states:
-                        raise ValueError(f"Target state '{target}' not in states list")
+                    alphabet.add(symbol)
+                    states.add(target)
                     valid_transitions[state][symbol] = target
 
             return {
-                'states': set(states),
-                'alphabet': set(alphabet),
+                'states': states,
+                'alphabet': alphabet,
                 'start': start,
                 'final': set(final),
                 'transitions': valid_transitions
@@ -87,11 +81,10 @@ python main.py input minimization dfa.yaml
 
     @staticmethod
     def parse_file(filepath):
-        """Handle file reading with proper encoding"""
         path = Path(filepath)
         if not path.exists():
             raise FileNotFoundError(f"File not found: {filepath}")
-        
+
         try:
             with open(path, 'r', encoding='utf-8') as f:
                 content = f.read()
