@@ -1,0 +1,20 @@
+rules:
+  S:
+    - WW
+  W:
+    - AU
+    - BV
+    - a
+    - b
+  U:
+    - WA
+  V:
+    - WB
+  A:
+    - a
+  B:
+    - b
+
+test_words:
+  - aabbaba
+  - abbbabab
