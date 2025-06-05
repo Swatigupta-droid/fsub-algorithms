@@ -1,0 +1,9 @@
+    Gegeben die Grammatik $\mathcal{G}_2 = (\{S,A,B,C\}, \{a,b\}, P, S)$ mit $P$:
+    \begin{align*}
+      S &\rightarrow AB \mid AC \\
+      A &\rightarrow AA \mid a \\
+      C &\rightarrow SB \\
+      B &\rightarrow a \mid b
+    \end{align*}
+
+    Benutzen Sie den CYK Algorithmus, um zu testen, ob $aabbb$ und $aaabbb  \in L(\mathcal{G}_2)$. Falls das Wort in der Sprache enthalten ist, geben Sie eine Ableitung an.

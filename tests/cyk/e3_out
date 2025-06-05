@@ -1,0 +1,16 @@
+        \begin{tabular}{|c|c|c|c|c|}
+          $b$ & $a$ & $a$ & $b$ & $a$ \\
+          \hline \hline
+          $B$ & $A,C$ & $A,C$ & $B$ & $A,C$\\
+          \cline{1-5}
+          $A,S$ & $B$ & $S,C$ & $A,S$\\
+          \cline{1-4}
+              & $B$ & $B$\\
+          \cline{1-3}
+              & $S,C,A$\\
+          \cline{1-2}
+          \textbf{S},A,C\\
+          \cline{1-1}
+        \end{tabular}
+
+        $baaba ∈ \mathsf{L}(G)$, da das unterste Kästchen das Symbol $S$ enthält.

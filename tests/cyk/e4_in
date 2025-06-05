@@ -1,0 +1,13 @@
+      Gegeben sei die folgende Grammatik $G =  (\{S, A, B\}, \{a,b\}, P, S)$, in Chomsky-Normalform, mit den folgenden Produktionsregeln $P:$
+      \begin{align*}
+        S &→ SS \mid AA \mid BB \\
+        A &→ SA \mid a \\
+        B &→ AB \mid b
+      \end{align*}
+      Wenden Sie den CYK-Algorithmus auf die folgenden zwei Wörter an:
+      \[ W ≔ \{b b b a b , b b b a a a \} \]
+      Füllen Sie die Tabellen vollständig aus!
+
+      Stellen Sie daraufhin, auf Basis der Tabellen, für beide \(w ∈ W\) fest, ob \(w ∈ \mathsf{L}(G)\).
+
+      Falls \(w ∈ \mathsf{L}(G)\) für eines der \(w ∈ W\), geben Sie dafür eine Ableitung an.\\

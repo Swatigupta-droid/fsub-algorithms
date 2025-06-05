@@ -1,0 +1,11 @@
+    Sei folgende Grammatik gegeben: \(H = (\{S,W,A,B,U,V\},\{a,b\},P,S)\)  mit \(P:\)
+    \begin{align*}
+      S & →  WW\\
+      W & →  AU\mid BV\mid a\mid b\\
+      U & →  WA\\
+      V & →  WB\\
+      A & →  a\\
+      B & →  b
+    \end{align*}
+    Wenden Sie den CYK-Algorithmus an, um f\"ur folgende W\"orter
+    zu entscheiden, ob sie in $L(H)$ liegen: $aabbaba$, $abbbabab$. Falls ein Wort in der Sprache liegt, geben Sie eine Ableitung an. 
