@@ -9,7 +9,7 @@ def main():
 
     mode = sys.argv[1]
     input_file = sys.argv[2]
-
+ 
     try:
         if mode == "dfa":           
             dfa_components = DFAParser.parse_file(input_file)
