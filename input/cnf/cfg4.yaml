@@ -1,0 +1,10 @@
+
+start: S
+rules:
+  S:
+    - aSd
+    - abCd
+  C:
+    - cC
+    - ε
+
