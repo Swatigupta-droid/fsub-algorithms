@@ -44,6 +44,7 @@ def delete_epsilon(grammar: Grammar, steps: List[Step]) -> Grammar:
             grammar.rules[key] = new_words
 
     steps.append(("Eliminieren von $ε$ Produktionen", grammar.copy(), new_productions))
+
     return grammar
 
 
