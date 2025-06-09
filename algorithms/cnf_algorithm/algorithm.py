@@ -183,7 +183,7 @@ def break_long_productions(grammar, steps):
         rules=new_rules
     )
 
-    steps.append(("Eliminierung von Produktionen mit |r| > 2", new_grammar, new_productions))
+    steps.append(("Eliminierung von Produktionen mit $|r| > 2$", new_grammar, new_productions))
     return new_grammar
 
 
