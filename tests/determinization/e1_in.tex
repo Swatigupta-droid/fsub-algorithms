@@ -1,0 +1,15 @@
+  Gegeben ist folgender NFA \(A\):\\
+  \begin{tikzpicture}
+
+    \node (0) at (0,0) [draw,circle,initial] {$0$} edge["{\(a,b\)}", loop above] ();
+    \node (2) at (2,0) [draw,circle] {$2$};
+    \node (3) at (1,-1.5) [draw,circle,double] {$3$};
+
+    \path[->]
+     (0) edge["\(a\)", bend left] (2)
+         edge["\(b\)"'] (3)
+     (2) edge["\(b\)", bend left] (3)
+     (3) edge["\(b\)", bend left] (2);
+  \end{tikzpicture}\\
+  Erzeugen Sie mit der Potenzmengenkonstruktion aus $A$
+  einen DFA $B$ mit $\mathsf{L}(B)=\mathsf{L}(A)$

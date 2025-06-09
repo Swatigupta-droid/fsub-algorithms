@@ -1,0 +1,23 @@
+F\"ur diese Aufgabe betrachten wir folgenden NFA $𝒞$ über dem Alphabet $\{a,b\}$
+
+\begin{center}
+\begin{tikzpicture}
+\node[circle,draw,minimum width=10mm,line width=1pt,double distance=1pt,initial] (z0) at (-1,-0.5) {$z_0$};
+\node[circle,draw,minimum width=10mm,line width=1pt] (z1) at (4,0.5) {$z_5$};
+\node[circle,draw,minimum width=10mm,line width=1pt] (z5) at (8,1) {$z_3$};
+\node[circle,draw,minimum width=10mm,line width=1pt,double distance=1pt] (z2) at (8,-0.5) {$z_2$};
+\node[circle,draw,minimum width=10mm,line width=1pt] (z3) at (3,-1) {$z_1$};
+\node[circle,draw,minimum width=10mm,line width=1pt] (z4) at (5,-1) {$z_4$};
+\path (z2) edge [->,loop right,line width=1pt] node {$a$} ();
+\path (z0) edge [->,line width=1pt,above,bend left=5] node {$a$} (z1);
+\path (z1) edge [->,line width=1pt,above,bend left=5] node {$a$} (z2);
+\path (z1) edge [->,line width=1pt,above] node {$a,b$} (z5);
+\path (z0) edge [->,line width=1pt,above,bend left=15] node {$b$} (z3);
+\path (z3) edge [->,line width=1pt,below,bend left=15] node {$b$} (z0);
+\path (z4) edge [->,line width=1pt,above,bend left=15] node {$a$} (z2);
+\path (z2) edge [->,line width=1pt,below,bend left=15] node {$a$} (z4);
+\path (z3) edge [->,line width=1pt,above] node {$a$} (z4);
+\path (z0) edge [->,loop above,line width=1pt] node {$b$} ();
+\path (z5) edge [->,loop right,line width=1pt] node {$b$} ();
+ \end{tikzpicture}
+\end{center}
