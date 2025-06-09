@@ -1,0 +1,9 @@
+start: q0
+final: [q2]
+transitions:
+  q0:
+    a: [q0, q1]
+  q1:
+    b: [q2]
+  q2:
+    a: [q2]
