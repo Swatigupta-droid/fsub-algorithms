@@ -33,7 +33,7 @@ def export_cnf_to_latex(steps: list, grammar: Grammar, output_file: str = "cnf_o
 def format_grammar(grammar, new_productions, previous_variables=None):
     latex = []
     latex.append(r"    \begin{align*}")
-    print(previous_variables)
+    
 
     if previous_variables is None:
         previous_variables = set()
