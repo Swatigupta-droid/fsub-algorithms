@@ -1,11 +1,12 @@
 import yaml
 from pathlib import Path
 import sys
-from typing import Dict, Set, List
+from typing import Dict, Set, List, Union, Any
+
 
 class GrammarParser:
     @staticmethod
-    def show_format():
+    def show_format() -> None:
         print("""
 Context-Free Grammar (CFG) Input Format
 ---------------------------------------
@@ -23,47 +24,51 @@ rules:                     # Production rules (any form)
   B:
     - b
 
-Example Input:
-start: S
-rules:
-  S:
-    - aB
-    - aSbS
-    - ε
-  A:
-    - aAbb
-  B:
-    - b
+Optionally, you may define 'variables' and 'terminals' explicitly.
 
 Usage:
 python grammar_input.py your_cfg.yaml
 """)
 
     @staticmethod
-    def parse_grammar(yaml_text: str) -> Dict[str, Set]:
-        """Parse and validate CFG from YAML (pre-CNF conversion)"""
+    def parse_grammar(yaml_text: str) -> Dict[str, Any]:
         try:
-            data = yaml.safe_load(yaml_text)
+            data: Dict[str, Any] = yaml.safe_load(yaml_text)
             if not data:
                 raise ValueError("Empty YAML content")
 
-            def validate_field(key, expected_type):
+            def validate_field(key: str, expected_type: Union[type, tuple]) -> Any:
                 if key not in data:
                     raise ValueError(f"Missing required field: '{key}'")
                 if not isinstance(data[key], expected_type):
                     raise ValueError(f"'{key}' must be {expected_type.__name__}")
                 return data[key]
 
-            start = str(validate_field('start', (str, int))).strip()
-            raw_rules = validate_field('rules', dict)
+            start: str = str(validate_field('start', (str, int))).strip()
+            raw_rules: Dict[str, List[str]] = validate_field('rules', dict)
 
-            rules = {}
-            variables = set()
-            terminals = set()
+            # Normalize explicitly defined variables/terminals
+            explicit_variables: Union[Set[str], None] = None
+            explicit_terminals: Union[Set[str], None] = None
+
+            if "variables" in data:
+                explicit_variables = {
+                    v.upper() if v.isalpha() else v for v in data["variables"]
+                }
+
+            if "terminals" in data:
+                explicit_terminals = {
+                    t.lower() if t.isalpha() else t for t in data["terminals"]
+                }
+
+            rules: Dict[str, Set[str]] = {}
+            variables: Set[str] = set(explicit_variables) if explicit_variables else set()
+            terminals: Set[str] = set(explicit_terminals) if explicit_terminals else set()
 
             for var, productions in raw_rules.items():
                 var = str(var).strip()
-                if not var.isalpha() or not var.isupper():
+
+                if not explicit_variables and (not var.isalpha() or not var.isupper()):
                     raise ValueError(f"Invalid variable '{var}': must be all uppercase letters")
 
                 variables.add(var)
@@ -78,25 +83,16 @@ python grammar_input.py your_cfg.yaml
                     for symbol in prod:
                         if symbol == 'ε':
                             continue
-                        elif symbol.isupper():
-                            if not symbol.isalpha():
-                                raise ValueError(f"Invalid variable symbol '{symbol}' in production '{var} → {prod}'")
+                        if explicit_variables is None and symbol.isupper():
                             variables.add(symbol)
-                        elif symbol.islower() or symbol.isdigit():
+                        elif explicit_terminals is None and (symbol.islower() or symbol.isdigit()):
                             terminals.add(symbol)
-                        else:
-                            raise ValueError(f"Invalid symbol '{symbol}' in production '{var} → {prod}'")
+                        elif not explicit_variables and not symbol.isupper() and symbol.isalpha():
+                            raise ValueError(f"Invalid variable symbol '{symbol}' in production '{var} → {prod}'")
+                        elif not explicit_terminals and not (symbol.islower() or symbol.isdigit()):
+                            raise ValueError(f"Invalid terminal symbol '{symbol}' in production '{var} → {prod}'")
 
                     rules[var].add(prod)
-
-            # Final validation pass for terminals and variables
-            for v in variables:
-                if not v.isalpha() or not v.isupper():
-                    raise ValueError(f"Invalid variable '{v}': must be all uppercase letters")
-
-            for t in terminals:
-                if not (t.islower() or t.isdigit()):
-                    raise ValueError(f"Invalid terminal '{t}': must be lowercase or a digit")
 
             if start not in variables:
                 raise ValueError(f"Start symbol '{start}' not found among rule heads")
@@ -112,7 +108,7 @@ python grammar_input.py your_cfg.yaml
             raise ValueError(f"Invalid YAML: {str(e)}")
 
     @staticmethod
-    def parse_file(filepath: str) -> Dict[str, Set]:
+    def parse_file(filepath: str) -> Dict[str, Any]:
         path = Path(filepath)
         if not path.exists():
             raise FileNotFoundError(f"Grammar file not found: {filepath}")
@@ -126,6 +122,7 @@ python grammar_input.py your_cfg.yaml
         except UnicodeDecodeError:
             with open(path, 'r', encoding='latin-1') as f:
                 return GrammarParser.parse_grammar(f.read())
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):

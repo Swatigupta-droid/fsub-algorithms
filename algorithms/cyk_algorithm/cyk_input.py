@@ -1,30 +1,29 @@
 import yaml
-from typing import List, Dict, Set
+from typing import Dict, Set, List, Tuple, Optional
+
 
 class CYKParser:
-    def __init__(self, grammar: Dict[str, Set[str]], start_symbol: str):
-        self.grammar = grammar
-        self.start_symbol = start_symbol
-        self.reverse_grammar = self._build_reverse_grammar()
+    def __init__(self, grammar: Dict[str, Set[str]], start_symbol: str) -> None:
+        self.grammar: Dict[str, Set[str]] = grammar
+        self.start_symbol: str = start_symbol
+        self.reverse_grammar: Dict[str, Set[str]] = self._build_reverse_grammar()
 
     def _build_reverse_grammar(self) -> Dict[str, Set[str]]:
-        reverse = {}
+        reverse: Dict[str, Set[str]] = {}
         for head, productions in self.grammar.items():
             for prod in productions:
                 reverse.setdefault(prod, set()).add(head)
         return reverse
 
     def parse(self, word: str) -> bool:
-        n = len(word)
-        table = [[set() for _ in range(n)] for _ in range(n)]
+        n: int = len(word)
+        table: List[List[Set[str]]] = [[set() for _ in range(n)] for _ in range(n)]
 
-        # Fill the diagonal
         for i in range(n):
             symbol = word[i]
             if symbol in self.reverse_grammar:
                 table[i][i] = self.reverse_grammar[symbol]
 
-        # Fill the table
         for length in range(2, n + 1):
             for i in range(n - length + 1):
                 j = i + length - 1
@@ -38,29 +37,65 @@ class CYKParser:
         return self.start_symbol in table[0][n - 1]
 
     @staticmethod
-    def from_yaml(yaml_text: str) -> tuple:
+    def from_yaml(yaml_text: str) -> Tuple["CYKParser", List[str]]:
         data = yaml.safe_load(yaml_text)
-        if not data or 'rules' not in data:
-            raise ValueError("YAML must contain at least 'rules'")
+        if not data or "rules" not in data:
+            raise ValueError("YAML must contain at least 'start' and 'rules'.")
 
-        raw_rules = data['rules']
+        if "start" not in data:
+            raise ValueError("Missing required field: 'start'")
 
-        # Derive start symbol from YAML or default to the first key in rules
-        start = str(data.get('start') or next(iter(raw_rules)))
+        start: str = str(data["start"]).strip()
+        raw_rules: Dict[str, List[str]] = data["rules"]
 
-        grammar = {}
+        # Load and normalize explicitly provided sets
+        declared_vars: Optional[Set[str]] = None
+        declared_terms: Optional[Set[str]] = None
+
+        if "variables" in data:
+            declared_vars = {v.upper() if v.isalpha() else v for v in data["variables"]}
+
+        if "terminals" in data:
+            declared_terms = {t.lower() if t.isalpha() else t for t in data["terminals"]}
+
+        grammar: Dict[str, Set[str]] = {}
+        variables: Set[str] = set(declared_vars) if declared_vars else set()
+        terminals: Set[str] = set(declared_terms) if declared_terms else set()
+
         for var, prods in raw_rules.items():
-            grammar[var] = set(prods)
+            var = str(var).strip()
+            if not declared_vars and (not var.isalpha() or not var.isupper()):
+                raise ValueError(f"Invalid variable name: '{var}' must be all uppercase.")
 
-        test_words = data.get('test_words', [])
+            variables.add(var)
+            grammar[var] = set()
+
+            for prod in prods:
+                prod = str(prod).strip()
+                for symbol in prod:
+                    if symbol == "ε":
+                        continue
+                    if declared_vars is None and symbol.isalpha() and symbol.isupper():
+                        variables.add(symbol)
+                    elif declared_terms is None and (symbol.islower() or symbol.isdigit()):
+                        terminals.add(symbol)
+                grammar[var].add(prod)
+
+        # Final check: is start in the variable list?
+        if start not in variables:
+            raise ValueError(f"Start symbol '{start}' not found among variables: {variables}")
+
+        test_words: List[str] = data.get("test_words", [])
         return CYKParser(grammar, start), test_words
 
+
+# CLI runner
 if __name__ == "__main__":
     import sys
     from pathlib import Path
 
     if len(sys.argv) < 2:
-        print("Usage: python cyk_parser.py grammar.yaml")
+        print("Usage: python cyk_input.py grammar.yaml")
         sys.exit(1)
 
     filepath = Path(sys.argv[1])
@@ -68,7 +103,7 @@ if __name__ == "__main__":
         print(f"File not found: {filepath}")
         sys.exit(1)
 
-    with open(filepath, 'r', encoding='utf-8') as f:
+    with open(filepath, "r", encoding="utf-8") as f:
         yaml_text = f.read()
 
     parser, test_words = CYKParser.from_yaml(yaml_text)
