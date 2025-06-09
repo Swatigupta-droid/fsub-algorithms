@@ -94,6 +94,24 @@ class CYKParser:
             raise ValueError(f"YAML error: {str(e)}")
         except Exception as e:
             raise ValueError(str(e))
+    
+    @staticmethod
+    def parse_file(filepath: str) -> any:
+        path = Path(filepath)
+        if not path.exists():
+            raise FileNotFoundError(f"Grammar file not found: {filepath}")
+
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                content = f.read()
+                if not content.strip():
+                    raise ValueError("Empty grammar file")
+                return CYKParser.parse_input(content)
+        except UnicodeDecodeError:
+            with open(path, 'r', encoding='latin-1') as f:
+                return CYKParser.parse_input(f.read())
+
+    
 
     def __str__(self):
         lines = [

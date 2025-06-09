@@ -5,8 +5,6 @@ from .grammar import Grammar
 def export_cnf_to_latex(steps: list, grammar: Grammar, output_file: str = "cnf_output.tex"):
     latex = []
 
-
-    latex.append(r"\begin{document}")
     latex.append(r"Wir befolgen die 4 Schritte, die in der Vorlesung gezeigt worden sind:")
     
     latex.append(r"\begin{enumerate}[1.]")
@@ -26,8 +24,6 @@ def export_cnf_to_latex(steps: list, grammar: Grammar, output_file: str = "cnf_o
     latex.append(r"\end{enumerate}")
 
     latex.append(format_final_grammar(grammar))
-
-    latex.append(r"\end{document}")
 
     folder_path = "output"
     if not os.path.isdir(folder_path):
