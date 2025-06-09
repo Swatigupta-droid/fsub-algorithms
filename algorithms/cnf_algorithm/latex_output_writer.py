@@ -12,11 +12,17 @@ def export_cnf_to_latex(steps: list, grammar: Grammar, output_file: str = "cnf_o
     latex.append(r"\begin{enumerate}[1.]")
 
     previous_variables = set(grammar.rules.keys())
+    previous_grammar = grammar
 
     for _, (desc, step_grammar, new_productions) in enumerate(steps):
         latex.append(rf"\item {desc}")
-        latex.append(format_grammar(step_grammar, new_productions, previous_variables))
-        previous_variables = set(step_grammar.rules.keys())
+        if previous_grammar.rules != step_grammar.rules:
+            latex.append(format_grammar(step_grammar, new_productions, previous_variables))
+            previous_variables = set(step_grammar.rules.keys())
+        else:
+            latex.append(r"N/A")
+        previous_grammar = step_grammar
+
     latex.append(r"\end{enumerate}")
 
     latex.append(format_final_grammar(grammar))
