@@ -1,5 +1,6 @@
 from minimization_algorithm import *
 from cnf_algorithm import *
+from cyk_algorithm import *
 import sys
 
 def main():
@@ -33,6 +34,17 @@ def main():
             )
             cnf_grammar, steps = convert_to_cnf(grammar_obj)
             export_cnf_to_latex(steps, cnf_grammar)
+        
+        elif mode == "cyk":
+            parser, test_words = CYKParser.parse_file(input_file)
+            grammar_obj = Grammar(
+                variables=parser.variables,
+                terminal_symbols=parser.terminals,
+                start_variable=parser.start_variable,
+                rules=parser.rules 
+            )
+            for word in test_words:
+                export_cyk_to_latex(word, grammar_obj, f"cyk_{word}.tex")
             
         else:
             print(f"❌ Unknown mode: {mode}")            

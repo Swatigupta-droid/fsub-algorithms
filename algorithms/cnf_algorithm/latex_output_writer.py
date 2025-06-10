@@ -5,24 +5,25 @@ from .grammar import Grammar
 def export_cnf_to_latex(steps: list, grammar: Grammar, output_file: str = "cnf_output.tex"):
     latex = []
 
-
-    latex.append(r"\begin{document}")
     latex.append(r"Wir befolgen die 4 Schritte, die in der Vorlesung gezeigt worden sind:")
     
     latex.append(r"\begin{enumerate}[1.]")
 
-    previous_variables = set()
+    previous_variables = set(grammar.rules.keys())
+    previous_grammar = grammar
 
     for _, (desc, step_grammar, new_productions) in enumerate(steps):
         latex.append(rf"\item {desc}")
-        latex.append(format_grammar(step_grammar, new_productions, previous_variables))
-        previous_variables = set(step_grammar.rules.keys())
+        if previous_grammar.rules != step_grammar.rules:
+            latex.append(format_grammar(step_grammar, new_productions, previous_variables))
+            previous_variables = set(step_grammar.rules.keys())
+        else:
+            latex.append(r"N/A")
+        previous_grammar = step_grammar
 
     latex.append(r"\end{enumerate}")
 
     latex.append(format_final_grammar(grammar))
-
-    latex.append(r"\end{document}")
 
     folder_path = "output"
     if not os.path.isdir(folder_path):
@@ -34,13 +35,17 @@ def export_cnf_to_latex(steps: list, grammar: Grammar, output_file: str = "cnf_o
 def format_grammar(grammar, new_productions, previous_variables=None):
     latex = []
     latex.append(r"    \begin{align*}")
+    
 
     if previous_variables is None:
         previous_variables = set()
+    
+    new_variables = {lhs for lhs in grammar.rules if lhs not in previous_variables}
 
-    new_variables = {lhs for lhs, _ in new_productions if lhs not in previous_variables}
+    sorted_vars = sorted(grammar.rules.keys())
+    sorted_vars = [grammar.start_variable] + [var for var in sorted_vars if var != grammar.start_variable]
 
-    for var in grammar.rules:
+    for var in sorted_vars:
         formatted = []
         for prod in grammar.rules[var]:
             prod_tuple = tuple(prod)

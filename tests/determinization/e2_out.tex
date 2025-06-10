@@ -1,0 +1,24 @@
+Potenzmengenkonstruktion, wobei nur die erreichbaren Zustände betrachtet werden:
+$$
+\begin{array}{l||l|l}
+\text{Zustand/Nachfolge bei} & a & b
+\\\hline\hline
+
+\{z_0\} & \{z_5\} & \{z_0,z_1\}
+\\
+\{z_5\} & \{z_2,z_3\} & \{z_3\}
+\\
+\{z_0,z_1\} & \{z_5,z_4\}    &\{z_0,z_1\}
+\\
+\{z_2,z_3\} & \{z_2,z_4\} & \{z_3\}
+\\
+\{z_3\}     & \emptyset   & \{z_3\}
+\\
+\{z_5,z_4\} & \{z_2,z_3\} & \{z_3\}
+\\
+\emptyset  & \emptyset  & \emptyset
+\\
+\{z_2,z_4\} & \{z_2,z_4\} & \emptyset
+\end{array}
+$$
+Startzustand $\{z_0\}$ und Endzustände: $\{z_0\}, \{z_0,z_1\}, \{z_2,z_3\}, \{z_2,z_4\}$

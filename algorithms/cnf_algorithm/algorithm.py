@@ -42,8 +42,8 @@ def delete_epsilon(grammar: Grammar, steps: List[Step]) -> Grammar:
                                 if (key, new_word_tuple) not in existing_productions:
                                     new_productions.add((key, new_word_tuple))
             grammar.rules[key] = new_words
+    steps.append(("Eliminieren von $ε$ Produktionen:", grammar.copy(), new_productions))
 
-    steps.append(("Eliminieren von $ε$ Produktionen", grammar.copy(), new_productions))
     return grammar
 
 
@@ -59,7 +59,8 @@ def replace_terminals(grammar: Grammar, steps: List[Step]) -> Grammar:
         for word in value:
             new_word: List[str] = []
             for character in word:
-                if character in grammar.terminal_symbols:
+                
+                if isinstance(character, str) and character in grammar.terminal_symbols and len(word) > 1:
                     rule_key = f"X_{character}"
                     new_rules[rule_key] = [[character]]
                     if (rule_key, (character,)) not in existing_productions:
@@ -77,7 +78,7 @@ def replace_terminals(grammar: Grammar, steps: List[Step]) -> Grammar:
     grammar.rules.update(new_rules)
     grammar.variables.update(new_rules.keys())
 
-    steps.append(("Einführung von Terminalregeln", grammar.copy(), new_productions))
+    steps.append(("Einführung von Terminalregeln:", grammar.copy(), new_productions))
     return grammar
 
 
@@ -120,7 +121,7 @@ def delete_chain_rules(grammar: Grammar, steps: List[Step]) -> Grammar:
 
         grammar.rules[A] = existing
 
-    steps.append(("Eliminierung von Kettenregeln", grammar.copy(), new_productions))
+    steps.append(("Eliminierung von Kettenregeln:", grammar.copy(), new_productions))
     return grammar
 
 
@@ -167,7 +168,7 @@ def break_long_productions(grammar: Grammar, steps: List[Step]) -> Grammar:
         rules=new_rules
     )
 
-    steps.append(("Eliminierung von Produktionen mit |r| > 2", new_grammar, new_productions))
+    steps.append(("Eliminierung von Produktionen mit $|r| > 2$:", new_grammar, new_productions))
     return new_grammar
 
 
