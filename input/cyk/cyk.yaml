@@ -1,3 +1,4 @@
+start: S
 rules:
   S:
     - WW
