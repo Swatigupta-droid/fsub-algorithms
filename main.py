@@ -1,6 +1,7 @@
 from minimization_algorithm import *
 from cnf_algorithm import *
 from cyk_algorithm import *
+from nfa_determinization import NFAParser, NFA, nfa_to_dfa, dfa_to_latex
 import sys
 
 def main():
@@ -23,7 +24,7 @@ def main():
             )            
             
             export_minimization_to_latex(dfa)
-
+            
         elif mode == "cnf":
             grammar_data = GrammarParser.parse_file(input_file)
             grammar_obj = Grammar(
@@ -45,6 +46,18 @@ def main():
             )
             for word in test_words:
                 export_cyk_to_latex(word, grammar_obj, f"cyk_{word}.tex")
+
+        elif mode == "determinization":
+            nfa_parser = NFAParser.parse_input_file(input_file)
+            nfa = NFA(
+                states=nfa_parser.states,
+                alphabet=nfa_parser.alphabet,
+                transitions=nfa_parser.transitions,
+                start_state=nfa_parser.start_state,
+                final_states=nfa_parser.final_states
+            )
+            dfa = nfa_to_dfa(nfa)
+            dfa_to_latex(dfa, output_file="determinization_output.tex")
             
         else:
             print(f"❌ Unknown mode: {mode}")            
@@ -61,10 +74,12 @@ def main():
 def print_help():
     print("Usage:")
     print("  python main.py dfa <path_to_dfa_yaml>")
+    print("  python main.py determinization <path_to_nfa_yaml>")
     print("  python main.py cnf <path_to_grammar_yaml>")
     print("Modes:")
-    print("  dfa     minimize DFA and export LaTeX")
-    print("  cnf     convert Grammar to CNF and export LaTeX")
+    print("  dfa             minimize DFA and export LaTeX")
+    print("  determinization convert NFA to DFA and export LaTeX")
+    print("  cnf             convert Grammar to CNF and export LaTeX")
 
 if __name__ == "__main__":
     main()

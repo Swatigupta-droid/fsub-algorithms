@@ -3,10 +3,10 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent)) 
 from typing import Dict, Set, FrozenSet, List
 from collections import deque
-from latex_output import dfa_to_latex
-
-from nfa import NFA
-from dfa import DFA
+from nfa_determinization.latex_output import dfa_to_latex
+from nfa_determinization.nfa import NFA
+from nfa_determinization.dfa import DFA
+from nfa_determinization.nfa_input import NFAParser
 
 
 def nfa_to_dfa(nfa: NFA) -> DFA: 
@@ -61,19 +61,27 @@ def nfa_to_dfa(nfa: NFA) -> DFA:
     return dfa
 
 
-#Example:
-nfa = NFA(
-    states={"A", "B", "C"},
-    alphabet={"0", "1"},
-    transitions={
-        "A": {"0": ["A"], "1": ["A", "B"]},
-        "B": {"1": ["C"]},
-        "C": {"0": ["C"]}
-    },
-    start_state="A",
-    final_states={"C"}
-)
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: python nfa_to_dfa.py <nfa_file.yaml>")
+        sys.exit(1)
 
-dfa = nfa_to_dfa(nfa)
-#print(dfa)
-dfa_to_latex(dfa, output_file="dfa_output.tex")
+    try:
+        with open(sys.argv[1], 'r', encoding='utf-8') as f:
+            content = f.read()
+        
+        # Parse YAML and create NFA
+        nfa_dict = NFAParser.parse_input(content)
+        nfa = NFA(**nfa_dict)
+        
+        # Convert to DFA
+        dfa = nfa_to_dfa(nfa)
+        print("NFA successfully converted to DFA.")
+        print(dfa)
+        
+        # Generate LaTeX output
+        dfa_to_latex(dfa, output_file="dfa_output.tex")
+        
+    except Exception as e:
+        print(f"Error: {e}")
+        sys.exit(1)

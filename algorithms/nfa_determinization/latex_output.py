@@ -1,5 +1,6 @@
-from dfa import DFA
+from nfa_determinization.dfa import DFA
 import os
+from pathlib import Path
 
 def dfa_to_latex(dfa: DFA, output_file: str = "dfa_output.tex") -> None:
     """
@@ -52,12 +53,13 @@ def dfa_to_latex(dfa: DFA, output_file: str = "dfa_output.tex") -> None:
     # End LaTeX document
     latex.append(r"\end{document}")
 
-    # Ensure the output folder exists
-    output_folder = "output"
-    os.makedirs(output_folder, exist_ok=True)
+    # Get project root and ensure output folder exists
+    project_root = Path(__file__).resolve().parent.parent.parent
+    output_folder = project_root / "output"
+    output_folder.mkdir(exist_ok=True)
 
     # Write to file in the output folder
-    output_path = os.path.join(output_folder, output_file)
+    output_path = output_folder / output_file
     with open(output_path, "w", encoding="utf-8") as f:
         f.write("\n".join(latex))
     print(f"LaTeX file saved to {output_path}")
