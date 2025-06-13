@@ -76,6 +76,19 @@ class NFAParser:
         except Exception as e:
             raise ValueError(str(e))
 
+    @staticmethod
+    def parse_input_file(filepath: str) -> "NFAParser":
+        path = Path(filepath)
+        if not path.exists():
+            raise FileNotFoundError(f"File not found: {filepath}")
+
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            return NFAParser.parse_input(content)
+        except Exception as e:
+            raise ValueError(f"Failed to parse NFA file: {str(e)}")
+
     def __str__(self):
         lines = [
             f"Start State: {self.start_state}",
