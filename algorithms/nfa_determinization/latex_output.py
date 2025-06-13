@@ -14,10 +14,6 @@ def dfa_to_latex(dfa: DFA, output_file: str = "dfa_output.tex") -> None:
     print(f"Generating LaTeX for DFA with {len(dfa.states)} states, {len(dfa.alphabet)} symbols, and {len(dfa.transitions)} transitions...")
 
     # Beginning of latex
-    latex.append(r"\documentclass{article}")
-    latex.append(r"\usepackage{amsmath}")
-    latex.append(r"\usepackage{amssymb}")
-    latex.append(r"\begin{document}")
 
     latex.append(r"Potenzmengenkonstruktion, wobei nur die erreichbaren Zustände betrachtet werden:")
 
@@ -40,9 +36,6 @@ def dfa_to_latex(dfa: DFA, output_file: str = "dfa_output.tex") -> None:
     # Start and Final States
     latex.append(r"Startzustand $\{" + ", ".join(sorted(dfa.start_state)) + r"\}$ und Endzustände:")
     latex.append(r"$\{" + r"\}, \{".join(", ".join(sorted(state)) for state in sorted(dfa.final_states)) + r"\}$.")
-
-    # End of latex
-    latex.append(r"\end{document}")
 
     # Ensure the output folder exists
     project_root = Path(__file__).resolve().parent.parent.parent
