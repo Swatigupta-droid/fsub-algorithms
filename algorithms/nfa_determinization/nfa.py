@@ -6,7 +6,7 @@ class NFA:
         self,
         states: Set[str],
         alphabet: Set[str],
-        transitions: Dict[str, Dict[str, List[str]]],
+        transitions: Dict[str, Dict[str,Set[str]]],
         start_state: str,
         final_states: Set[str]
     ):
