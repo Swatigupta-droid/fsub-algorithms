@@ -13,56 +13,56 @@ def main():
     input_file = sys.argv[2]
  
     try:
-        if mode == "dfa":           
-            dfa_components = DFAParser.parse_file(input_file)
-            dfa = DFA(                
-                states=dfa_components['states'],
-                alphabet=dfa_components['alphabet'],                
-                transitions=dfa_components['transitions'],
-                start_state=dfa_components['start'],                
-                final_states=dfa_components['final']
-            )            
-            
-            export_minimization_to_latex(dfa)
-            
-        elif mode == "cnf":
-            grammar_data = GrammarParser.parse_file(input_file)
-            grammar_obj = Grammar(
-                variables=grammar_data['variables'],
-                terminal_symbols=grammar_data['terminals'],
-                start_variable=grammar_data['start'],
-                rules={k: [list(p) for p in grammar_data['rules'][k]] for k in grammar_data['rules']}
-            )
-            cnf_grammar, steps = convert_to_cnf(grammar_obj)
-            export_cnf_to_latex(steps, cnf_grammar)
-        
-        elif mode == "cyk":
-            parser, test_words = CYKParser.parse_file(input_file)
-            grammar_obj = Grammar(
-                variables=parser.variables,
-                terminal_symbols=parser.terminals,
-                start_variable=parser.start_variable,
-                rules=parser.rules 
-            )
-            for word in test_words:
-                export_cyk_to_latex(word, grammar_obj, f"cyk_{word}.tex")
+        match mode:
+            case "dfa":
+                dfa_components = DFAParser.parse_file(input_file)
+                dfa = DFA(
+                    states=dfa_components['states'],
+                    alphabet=dfa_components['alphabet'],
+                    transitions=dfa_components['transitions'],
+                    start_state=dfa_components['start'],
+                    final_states=dfa_components['final']
+                )
+                export_minimization_to_latex(dfa)
 
-        elif mode == "determinization":
-            nfa_parser = NFAParser.parse_input_file(input_file)
-            nfa = NFA(
-                states=nfa_parser.states,
-                alphabet=nfa_parser.alphabet,
-                transitions=nfa_parser.transitions,
-                start_state=nfa_parser.start_state,
-                final_states=nfa_parser.final_states
-            )
-            dfa = nfa_to_dfa(nfa)
-            dfa_to_latex(dfa, output_file="determinization_output.tex")
-            
-        else:
-            print(f"❌ Unknown mode: {mode}")            
-            print_help()
-            sys.exit(1)
+            case "cnf":
+                grammar_data = GrammarParser.parse_file(input_file)
+                grammar_obj = Grammar(
+                    variables=grammar_data['variables'],
+                    terminal_symbols=grammar_data['terminals'],
+                    start_variable=grammar_data['start'],
+                    rules={k: [list(p) for p in grammar_data['rules'][k]] for k in grammar_data['rules']}
+                )
+                cnf_grammar, steps = convert_to_cnf(grammar_obj)
+                export_cnf_to_latex(steps, cnf_grammar)
+
+            case "cyk":
+                parser, test_words = CYKParser.parse_file(input_file)
+                grammar_obj = Grammar(
+                    variables=parser.variables,
+                    terminal_symbols=parser.terminals,
+                    start_variable=parser.start_variable,
+                    rules=parser.rules
+                )
+                for word in test_words:
+                    export_cyk_to_latex(word, grammar_obj, f"cyk_{word}.tex")
+
+            case "determinization":
+                nfa_parser = NFAParser.parse_input_file(input_file)
+                nfa = NFA(
+                    states=nfa_parser.states,
+                    alphabet=nfa_parser.alphabet,
+                    transitions=nfa_parser.transitions,
+                    start_state=nfa_parser.start_state,
+                    final_states=nfa_parser.final_states
+                )
+                dfa = nfa_to_dfa(nfa)
+                dfa_to_latex(dfa, output_file="determinization_output.tex")
+
+            case _:
+                print(f"❌ Unknown mode: {mode}")
+                print_help()
+                sys.exit(1)
 
 
     except Exception as e:

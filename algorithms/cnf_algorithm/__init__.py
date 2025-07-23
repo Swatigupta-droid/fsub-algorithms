@@ -1,5 +1,5 @@
 from .grammar import Grammar
-from .latex_output_writer import export_cnf_to_latex
+from .latex_output import export_cnf_to_latex
 
 from .algorithm import convert_to_cnf
 from .grammar_input import GrammarParser
